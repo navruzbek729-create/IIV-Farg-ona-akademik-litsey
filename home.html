@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Farg‘ona akademik litseyi</title>
+  <style>
+        /* GLOBAL FONT */
+        html, body, header, nav, button, input, a, div, span, h1, h2, h3, h4, p {
+            font-family: "Times New Roman", Times, serif !important;
+        }
+
+        :root {
+            --navy:#0b2a5b;
+            --text:#0f172a;
+            --muted:#5f6b7a;
+            --border: rgba(15,23,42,.08);
+            --border2: rgba(15,23,42,.05);
+            --shadow: 0 20px 40px rgba(0,0,0,.08);
+            --container: 1200px;
+            --accent: #275ab3; /* Sizning maxsus premium ko'k rangingiz */
+        }
+        
+        html[data-theme="dark"] {
+            --text:#e5e7eb;
+            --muted:#a8b3c7;
+            --border: rgba(255,255,255,.1);
+            --border2: rgba(255,255,255,.05);
+            --shadow: 0 20px 40px rgba(0,0,0,.4);
+        }
+
+        body { margin:0; color:var(--text); background:#f8fafc; }
+        html[data-theme="dark"] body { background:#050b14; }
+        a { text-decoration:none; color:inherit; }
+        .container { max-width:var(--container); margin:0 auto; padding:0 20px; }
+
+        /* YANGILANGAN TOPBAR - Shaffof va Interaktiv */
+        .topbar { 
+            background: rgba(255, 255, 255, 0.4); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--text); 
+            font-size: 13px; 
+            position: relative; 
+            z-index: 105; /* Fon ostida qolib ketmasligi uchun eng tepaga chiqardik */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5); 
+        }
+        html[data-theme="dark"] .topbar { 
+            background: rgba(11, 22, 46, 0.4); 
+            color: #fff; 
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .topbar-row { min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding: 0 20px; max-width: var(--container); margin: 0 auto; }
+        
+        /* Telefon raqam tugmasi (iOS style) */
+        .toplink { 
+            display:inline-flex; align-items:center; gap:8px; 
+            padding:6px 14px; 
+            border-radius: 20px; 
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.6); 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        html[data-theme="dark"] .toplink { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
+        .toplink:hover { background: rgba(39, 90, 179, 0.1); color: var(--accent); transform: scale(0.96); }
+
+        /* Qorong'u rejim / Til o'zgartirish paneli */
+        .langs { 
+            display:flex; gap:4px; 
+            background: rgba(255,255,255,0.5); 
+            padding: 4px; 
+            border-radius: 20px; 
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        html[data-theme="dark"] .langs { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
+        
+        .langbtn { 
+            border:0; background:transparent; color: var(--muted); 
+            cursor:pointer; font-weight:bold; 
+            padding: 4px 12px; border-radius: 14px;
+            transition: 0.3s; 
+        }
+        .langbtn:hover { color: var(--text); background: rgba(0,0,0,0.04); }
+        html[data-theme="dark"] .langbtn:hover { color: #fff; background: rgba(255,255,255,0.1); }
+        
+        .langbtn.active { 
+            background: #fff; color: var(--accent); 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        html[data-theme="dark"] .langbtn.active { background: var(--accent); color: #fff; }
+
+        /* FLOATING NAVBAR */
+        .navbar { 
+            background: rgba(255, 255, 255, 0.4); 
+            backdrop-filter: saturate(180%) blur(24px); 
+            -webkit-backdrop-filter: saturate(180%) blur(24px); 
+            border: 1px solid rgba(255, 255, 255, 0.6); 
+            position: sticky; 
+            top: 20px; 
+            z-index: 100; 
+            box-shadow: 0 12px 32px rgba(39, 90, 179, 0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+            border-radius: 28px; 
+            margin: 0 auto;
+            width: 96%;
+            max-width: var(--container);
+        }
+        html[data-theme="dark"] .navbar { 
+            background: rgba(11, 22, 46, 0.4); 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+        .navbar-row { min-height: 76px; display:flex; align-items:center; justify-content:space-between; padding: 0 20px; }
+        
+        .brand { display:flex; align-items:center; gap:14px; }
+        .logo { width:48px; height:48px; border-radius:50%; overflow:hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .logo img { width:100%; height:100%; object-fit:contain; }
+        .brandtitle { font-weight:900; font-size:16px; line-height:1.1; letter-spacing: -0.3px; }
+
+        .menu { display:flex; align-items:center; gap:4px; }
+        .menu .item { position:relative; }
+        
+        .menu .link, .menu .dd-trigger { 
+            font-weight: bold; font-size:14px; 
+            padding: 12px 18px; 
+            color: var(--text); 
+            cursor: pointer; 
+            background: transparent;
+            border-radius: 20px; 
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .menu .link:hover, .menu .dd-trigger:hover, .item.open .dd-trigger { 
+            background: rgba(39, 90, 179, 0.08); 
+            color: var(--accent);
+            transform: scale(0.97); 
+        }
+        html[data-theme="dark"] .menu .link:hover, html[data-theme="dark"] .item.open .dd-trigger {
+            background: rgba(255,255,255,0.1); color: #fff;
+        }
+        
+        .dropdown { 
+            position:absolute; top:calc(100% + 15px); left:50%; transform: translateX(-50%) scale(0.95);
+            width:240px; 
+            background: rgba(255, 255, 255, 0.6); 
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.8); 
+            box-shadow: 0 24px 48px rgba(0,0,0,0.12); 
+            padding: 10px; display:none; z-index:101;
+            border-radius: 20px;
+            opacity: 0; pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        html[data-theme="dark"] .dropdown { 
+            background: rgba(11, 22, 46, 0.6); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            box-shadow: 0 24px 48px rgba(0,0,0,0.5);
+        }
+        .item.open .dropdown { 
+            display:block; opacity: 1; pointer-events: auto; transform: translateX(-50%) scale(1);
+        }
+        .dropdown a { 
+            display:block; padding:12px 16px; font-weight:bold; font-size:14px; 
+            border-radius: 14px; color: var(--text);
+            transition: 0.2s;
+        }
+        .dropdown a:hover { background: rgba(39, 90, 179, 0.08); color: var(--accent); padding-left: 20px; }
+        html[data-theme="dark"] .dropdown a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+        /* HERO SLIDER */
+        .hero { height:560px; position:relative; overflow:hidden; background:#0b1a38; margin-top: -116px; z-index: 1; }
+        .hero-bg { position:absolute; inset:0; background:url("orqa fon.jpg") center/cover no-repeat; }
+        .hero-dim { position:absolute; inset:0; background:rgba(0,0,0,.4); }
+        .carousel { position:absolute; left:50%; transform:translateX(-50%); bottom:48px; width:92%; max-width:1200px; height:320px; z-index:4; }
+        .slide { position:absolute; top:0; left:50%; transform:translateX(-50%); width:640px; height:320px; opacity:0; transition:.45s; border:1px solid rgba(255,255,255,.18); overflow:hidden; background:rgba(0,0,0,.2); cursor:pointer; border-radius: 24px; }
+        .slide.center { opacity:1; z-index:5; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .slide.left { opacity:.8; transform:translateX(-120%) scale(.92); }
+        .slide.right { opacity:.8; transform:translateX(20%) scale(.92); }
+        .slide .img { position:absolute; inset:0; }
+        .slide img { width:100%; height:100%; object-fit:cover; display:block; opacity:.95; }
+        .slide .grad { position:absolute; inset:0; background:linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.85)); }
+        .slide .txt { position:absolute; left:30px; right:30px; bottom:30px; color:#fff; }
+        .slide .meta { display:flex; gap:10px; flex-wrap:wrap; font-weight:900; font-size:12px; opacity:.95; margin-bottom: 12px; }
+        .slide .pill { border:1px solid rgba(255,255,255,.35); padding:4px 10px; background:rgba(0,0,0,.25); border-radius: 8px; backdrop-filter: blur(5px); }
+        .slide .title { font-size:28px; font-weight:900; line-height:1.2; text-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+
+        /* FOOTER */
+        .fal-footer { 
+            position: relative;
+            background: linear-gradient(180deg, rgba(11,42,91,0.02) 0%, rgba(11,42,91,0.06) 100%);
+            backdrop-filter: blur(20px);
+            color: var(--text); width:100%; padding:60px 0 0 0; 
+            border-top: 1px solid rgba(39, 90, 179, 0.1);
+        }
+        html[data-theme="dark"] .fal-footer { background: rgba(5, 11, 20, 0.8); border-top: 1px solid rgba(255,255,255,0.05); color: #fff;}
+        
+        .fal-footer__wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; padding:0 70px 60px 70px; align-items: center; max-width: var(--container); margin: 0 auto; }
+        
+        .fal-right { display:flex; flex-direction:column; align-items:center; text-align:center; max-width:360px; margin: 0 auto; }
+        .fal-right h3 { font-size: 24px; font-weight: 900; margin: 0 0 20px 0; color: var(--accent); }
+        html[data-theme="dark"] .fal-right h3 { color: #fff; }
+        .fal-portrait { width:200px; height:200px; border-radius:50%; overflow:hidden; border: 4px solid #fff; box-shadow: var(--shadow); margin-bottom:20px; }
+        html[data-theme="dark"] .fal-portrait { border-color: rgba(255,255,255,0.1); }
+        .fal-portrait img { width:100%; height:100%; object-fit:cover; display:block; }
+        .fal-quote { font-style:italic; font-size:15px; line-height:1.6; color: var(--muted); margin-bottom:12px; }
+        .fal-author { font-size:18px; font-weight:900; }
+
+        .fal-bottom { 
+            background: rgba(39, 90, 179, 0.03); 
+            padding:20px 70px; 
+            border-top:1px solid rgba(0,0,0,0.05); 
+        }
+        html[data-theme="dark"] .fal-bottom { background: transparent; border-top:1px solid rgba(255,255,255,0.05); }
+        .creator-card { display:flex; align-items:center; gap:20px; max-width: var(--container); margin: 0 auto; }
+        .creator-img { width:55px; height:55px; border-radius:50%; object-fit:cover; border:2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .social-icons { display:flex; gap:12px; margin-top:5px; }
+        .social-icons svg { width:22px; height:22px; fill: var(--muted); transition: 0.3s; cursor: pointer; }
+        .social-icons svg:hover { fill: var(--accent); transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="topbar">
+        <div class="container topbar-row">
+            <div class="topbar-left">
+                <a class="toplink" href="tel:+998905620700">☎ +998 (90) 562-07-00</a>
+            </div>
+            <div class="topbar-right">
+                <button class="iconbtn" id="themeBtn">🌓</button>
+                <div class="langs">
+                    <button class="langbtn active" data-lang="uz">O‘z</button>
+                    <button class="langbtn" data-lang="cy">Ўз</button>
+                    <button class="langbtn" data-lang="ru">Рус</button>
+                    <button class="langbtn" data-lang="en">En</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="container navbar-row">
+            <a class="brand" href="#">
+                <div class="logo"><img src="logo.png" alt="Logo"></div>
+                <div class="brandtitle" id="brandTitle">O‘zbekiston Respublikasi IIV<br>Farg‘ona akademik litseyi</div>
+            </a>
+            
+            <nav class="menu">
+                <div class="item" data-dd>
+                    <div class="dd-trigger" id="navAbout">Litsey haqida ▾</div>
+                    <div class="dropdown">
+                        <a href="rahbariyat.html">Rahbariyat</a>
+                        <a href="#">Kafedra Mudirlari</a>
+                        <a href="fotogalereya.html">Fotogalereya</a>
+                    </div>
+                </div>
+
+                <a href="news.html" class="link" id="navNews">Yangiliklar</a>
+                <a href="elon.html" class="link" id="navAds">E’lonlar</a>
+                
+                <a href="ota onalar.html" class="link" id="navParents">Ota-onalar uchun</a>
+
+                <div class="item" data-dd>
+                    <div class="dd-trigger" id="navEdu">Ta’lim jarayoni ▾</div>
+                    <div class="dropdown">
+                        <a href="#">O‘qituvchilar</a>
+                        <a href="#">Elektron resurslar</a>
+                    </div>
+                </div>
+
+                <div class="item" data-dd>
+                    <div class="dd-trigger" id="navApply">Abituriyentlar ▾</div>
+                    <div class="dropdown">
+                        <a href="hujjat.html">Hujjatlar ro'yxati</a>
+                        <a href="#">Savol-javob</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-dim"></div>
+    <div class="carousel">
+        
+        <a class="slide center" href="news.html">
+            <div class="img"><img src="images/yangilik3.jpg" alt="Yangilik"></div>
+            <div class="grad"></div>
+            <div class="txt">
+                <div class="meta"><span class="pill">Yangilik</span><span class="pill">2026-01-24</span></div>
+                <div class="title">Jamoat transportlaridan foydalaning</div>
+            </div>
+        </a>
+
+        <a class="slide right" href="elon.html">
+            <div class="img"><img src="images/yangilik 2.jpg" alt="E'lon"></div>
+            <div class="grad"></div>
+            <div class="txt">
+                <div class="meta"><span class="pill">E’lon</span><span class="pill">2026-01-23</span></div>
+                <div class="title">IIV Akademiyasiga kirgan o'quvchilar tashrifi</div>
+            </div>
+        </a>
+
+        <a class="slide left" href="news.html">
+            <div class="img"><img src="images/yangilik 1.jpg" alt="Yangilik"></div>
+            <div class="grad"></div>
+            <div class="txt">
+                <div class="meta"><span class="pill">Yangilik</span><span class="pill">2026-01-22</span></div>
+                <div class="title">Akademik litsey o'quvchilari o'rtasida Zakovat o'yini o'tkazildi</div>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<footer class="fal-footer">
+    <div class="fal-footer__wrap">
+        
+        <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px;">
+                <img src="logo.png" width="60" alt="Litsey">
+                <div style="font-weight:bold; font-size:18px;">Farg‘ona akademik litseyi</div>
+            </div>
+            <p style="font-size: 18px; line-height: 1.5;">O‘zbekiston Respublikasi<br>Farg‘ona viloyati, Farg‘ona shahri,<br>Farg‘ona ko‘chasi, 20-A uy</p>
+        </div>
+        
+        <div>
+            <h4 style="font-size: 24px; margin-bottom:15px; margin-top: 0;">Aloqa</h4>
+            <p style="font-size: 18px;">Telefon: +(99890) 562-07-00</p>
+            <p style="font-size: 18px;">Elektron pochta: faliiv@mail.ru</p>
+        </div>
+        
+        <div class="fal-right">
+            <h3>Rahbar</h3>
+            <div class="fal-portrait">
+                <img src="Boshliq.png" alt="Rahbar rasmi">
+            </div>
+            <div class="fal-quote">
+                "Ta'lim va tarbiya — kelajagimiz poydevori. Bizning asosiy maqsadimiz vatanparvar, bilimli va komil insonlarni voyaga yetkazishdir."
+            </div>
+            <div class="fal-author">
+                Mirzayev Suhrob Marufovich
+            </div>
+        </div>
+
+    </div>
+
+    <div class="fal-bottom">
+        <div class="creator-card">
+            <img src="omonjon.jpg" class="creator-img" alt="Yunusov Omonjon">
+            <div>
+                <div style="font-weight:bold; font-size: 16px;" id="creatorText">Yunusov Omonjon Ilhomjon o‘g‘li tomonidan sayt yaratildi</div>
+                <div class="social-icons">
+                    <a href="https://t.me/YunusovOmonjon" target="_blank" title="Telegram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.13-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.13 0 .19z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/yunusov.008__?igsh=a2t5aGdmdmxveGxv" target="_blank" title="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // DROPDOWN CLICK LOGIC
+    const ddItems = document.querySelectorAll('.item[data-dd]');
+    ddItems.forEach(item => {
+        const trigger = item.querySelector('.dd-trigger');
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = item.classList.contains('open');
+            ddItems.forEach(i => i.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        });
+    });
+    window.addEventListener('click', () => ddItems.forEach(i => i.classList.remove('open')));
+
+    // CAROUSEL LOGIC
+    const slides = document.querySelectorAll('.slide');
+    let idx = 0;
+    function rotate() {
+        slides.forEach(s => s.classList.remove('left','center','right'));
+        let l = (idx - 1 + slides.length) % slides.length;
+        let r = (idx + 1) % slides.length;
+        slides[l].classList.add('left');
+        slides[idx].classList.add('center');
+        slides[r].classList.add('right');
+        idx = (idx + 1) % slides.length;
+    }
+    setInterval(rotate, 4000); rotate();
+
+    // THEME & LANG
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.onclick = () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    };
+
+    const trans = {
+        uz: { parents: "Ota-onalar uchun", creator: "Yunusov Omonjon Ilhomjon o‘g‘li tomonidan sayt yaratildi" },
+        cy: { parents: "Ота-оналар учун", creator: "Юнусов Омонжон Илхомжон ўғли томонидан sayt yaratildi" },
+        ru: { parents: "Для родителей", creator: "Сайт создан Юнусовым Омонжоном" },
+        en: { parents: "For Parents", creator: "Created by Yunusov Omonjon" }
+    };
+
+    document.querySelectorAll('.langbtn').forEach(btn => {
+        btn.onclick = () => {
+            const l = btn.dataset.lang;
+            document.getElementById('navParents').textContent = trans[l].parents;
+            document.getElementById('creatorText').textContent = trans[l].creator;
+            document.querySelectorAll('.langbtn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        };
+    });
+</script>
+</body>
+</html>

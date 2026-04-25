@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hujjatlar | Farg‘ona akademik litseyi</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:#ffffff;
+      color:#0f172a;
+    }
+
+    .topbar{
+      background:#0b2a55;
+      color:#fff;
+      padding:14px 18px;
+      font-weight:900;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .topbar a{
+      color:#fff;
+      text-decoration:none;
+      border:1px solid rgba(255,255,255,.35);
+      padding:8px 12px;
+      font-weight:900;
+    }
+
+    .wrap{
+      max-width:1100px;
+      margin:22px auto;
+      padding:0 14px 30px;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:22px;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0 0 14px;
+      color:#475569;
+      font-weight:800;
+      font-size:13px;
+      line-height:1.55;
+    }
+
+    /* ✅ Tezkor navigatsiya */
+    .quicknav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin:12px 0 18px;
+      padding:12px;
+      border:1px solid #d1d5db;
+      background:#fff;
+    }
+    .qbtn{
+      text-decoration:none;
+      border:1px solid #d1d5db;
+      padding:10px 12px;
+      font-weight:900;
+      color:#0f172a;
+      background:#ffffff;
+      border-radius:0;
+      font-size:13px;
+    }
+    .qbtn:hover{
+      background:#f3f4f6;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border:1px solid #d1d5db;
+      border-radius:0;
+      background:#fff;
+      padding:14px;
+      scroll-margin-top: 16px; /* anchor tushganda tepada joy qolsin */
+    }
+
+    .card h2{
+      margin:0 0 10px;
+      font-size:16px;
+      font-weight:900;
+      border-bottom:1px solid #d1d5db;
+      padding-bottom:8px;
+    }
+
+    .label{
+      font-size:12px;
+      font-weight:900;
+      color:#475569;
+      text-transform:uppercase;
+      letter-spacing:.2px;
+      margin:0 0 6px;
+    }
+
+    .info{
+      border:1px dashed #d1d5db;
+      background:#fff;
+      padding:12px;
+      border-radius:0;
+      font-weight:700;
+      color:#111827;
+      line-height:1.6;
+      white-space:pre-wrap;
+      min-height:140px;
+    }
+
+    .hint{
+      margin-top:10px;
+      color:#475569;
+      font-size:12px;
+      font-weight:800;
+      line-height:1.55;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div>Farg‘ona akademik litseyi — Hujjatlar</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="home.html">Home</a>
+    
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h1>Qabul hujjatlari va tartiblar</h1>
+    <p class="sub">
+      Ushbu sahifada qabul jarayoni bo‘yicha asosiy hujjatlar, tartiblar va eslatmalar joylashtiriladi.
+      Pastdagi tugmalar orqali kerakli bo‘limga tez o‘tishingiz mumkin.
+    </p>
+
+    <!-- ✅ Tezkor navigatsiya tugmalari -->
+    <div class="quicknav">
+      <a class="qbtn" href="#zarur-hujjatlar">Zarur hujjatlar</a>
+      <a class="qbtn" href="#qabul-tartibi">Qabul tartibi</a>
+    
+      
+    </div>
+
+    <div class="grid">
+
+      <!-- 1) Qabul uchun zarur hujjatlar -->
+      <section class="card" id="zarur-hujjatlar">
+        <h2>Qabul uchun zarur hujjatlar</h2>
+        <div class="label">Ma’lumot</div>
+        <div class="info">
+Bu yerga qabul uchun kerak bo‘ladigan hujjatlar ro‘yxatini yozasiz.
+
+- Pasport nusxasi
+- 3x4 foto
+- Ariza
+- Tibbiy ma’lumotnoma (agar talab qilinsa)
+        </div>
+        <div class="hint">Ro‘yxatni rasmiy talab asosida kiriting.</div>
+      </section>
+
+      <!-- 2) O‘quvchilarni qabul qilish tartibi -->
+      <section class="card" id="qabul-tartibi">
+        <h2>O‘quvchilarni qabul qilish tartibi</h2>
+        <div class="label">Ma’lumot</div>
+        <div class="info">
+Maxsus-professional tanlov nomzodlarning orfografik va punktuatsion savodxonligi, jismoniy tayyorgarligi hamda yakka tartibdagi yakuniy suhbat natijalarini baholash va ularni test sinovlariga qo‘yish masalasini qamrab oladi. Yakuniy suhbat o‘zbek, rus yoki qoraqalpoq tillaridan birida yakka tartibda o‘tkaziladi.
+
+Maxsus-professional tanlov quyidagi bosqichlardan iborat: diktant orqali savodxonlikni aniqlash, jismoniy tayyorgarlikni baholash va yakka tartibdagi yakuniy suhbat. Har bir bosqich 5 ballik tizimda baholanadi. Uch bosqich bo‘yicha jami ball 9 balldan kam bo‘lgan nomzodlar tanlovdan o‘tmagan hisoblanadi va test sinovlariga qo‘yilmaydi.
+
+Mazkur tanlov qabul yilining 1-iyunidan 25-iyuniga qadar o‘tkaziladi. Test sinovlari O‘zbekiston Respublikasi Vazirlar Mahkamasi huzuridagi Davlat test markazi tomonidan belgilangan muddatlarda amalga oshiriladi.
+
+Nomzodlar test sinovlarini davlat tili, rus tili yoki qoraqalpoq tilidan birida topshiradilar. Testlar ijtimoiy-gumanitar (tarix, chet tili, ona tili va adabiyot) hamda aniq fanlar (matematika, informatika, chet tili) yo‘nalishlari bo‘yicha o‘tkaziladi.
+Dastlabki tanlov IIV akademik litseylariga o‘qishga kirish istagini bildirgan nomzodlarga oid hujjatlar va tavsiflovchi maʼlumotlarni o‘rganish, tibbiy ko‘rikdan o‘tkazish, nomzodlarning individual-psixologik xususiyatlarini baholash hamda yakka tartibdagi dastlabki suhbat o‘tkazishni o‘z ichiga oladi. Dastlabki tanlov natijalariga ko‘ra nomzodlarning shaxsiy hujjatlar yig‘ma jildi va tanlov xulosalari ko‘rib chiqilib, ularni maxsus-professional tanlovga qo‘yish masalasi hal etiladi.
+
+Dastlabki tanlovning asosiy maqsadi nomzodlarning ichki ishlar organlarida kelgusida xizmat olib borishi uchun sog‘lig‘i va ruhiy mosligini, barqaror eʼtiqodi, intellektual hamda maʼnaviy-axloqiy salohiyatini aniqlashdan iborat.
+
+Dastlabki tanlov doirasida hujjatlarni o‘rganish, yakka tartibdagi suhbat o‘tkazish, individual-psixologik xususiyatlarni baholash va tibbiy komissiya ko‘rigidan o‘tkazish amalga oshiriladi.
+
+Nomzodlarning arizalari 2026-yil 1-fevraldan 15-aprelga qadar qabul qilinadi. 2026-yil 15-apreldan 15-mayga qadar individual-psixologik o‘rganish va tibbiy ko‘rik jarayonlari tashkil etiladi. Dastlabki tanlov yakunlariga asosan nomzodlarni maxsus-professional tanlovga qo‘yish to‘g‘risida qaror qabul qilinadi.        
+O‘zbekiston Respublikasi Prezidentining 2017- yil 16-
+avgustdagi PQ 3216–son “Ichki ishlar organlarining
+xodimlarini tayyorlash, qayta tayyorlash va
+malakasini oshirish tizimini tubdan
+takomillashtirish chora–tadbirlari to'g'risida”gi
+qaroriga asosan O‘zbekiston Respublikasi Ichki
+ishlar vazirligining Farg'ona akademik litseyi tashkil
+etilgan.
+IIV akademik litseylariga umumtaʼlim
+muassasalarining 9-sinfini tamomlaganligito'g'
+risida shahodatnomaga ega bo‘lgan, sog'ligi
+jihatidan o‘qishga yaroqli deb topilgan, dastlabki,
+maxsus–professional tanlov va test sinovlaridan
+muvaffaqiyatli o‘tgan nomzodlar o‘qishga qabul
+qilinadi.
+O‘zbekiston Respublikasi IIV akademik litseylariga
+o‘quvchilarni qabul qilish quyidagi yo‘nalish va
+bosqichlarda amalga oshiriladi:
+<strong>1. IJTIMOIY GUMANITAR
+2. AXBOROT XAVFSIZLIGI
+Dastlabki tanlov;
+Maxsus-professional tanlov;
+Test sinovi.</strong>
+
+
+
+
+
+</div>
+
+        <div class="hint"></div>
+     
+
+     
+    </div>
+  </div>
+</body>
+</html>

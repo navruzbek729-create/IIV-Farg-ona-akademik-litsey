@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ota-onalar uchun - Reyting</title>
+    <style>
+        /* Asosiy va tekis (flat) dizayn sozlamalari */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #222;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Sahifalarni yashirish va ko'rsatish */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Bosh menyu tugmalari */
+        .menu-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .menu-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .menu-btn {
+            padding: 15px 30px;
+            background-color: #f4f4f4;
+            border: 1px solid #e0e0e0;
+            border-radius: 0px; /* Minimalistik tekis burchaklar */
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .menu-btn:hover {
+            background-color: #e8e8e8;
+        }
+
+        /* Orqaga qaytish tugmasi */
+        .back-btn {
+            background: transparent;
+            border: none;
+            font-size: 16px;
+            color: #555;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding: 5px 0;
+        }
+
+        .back-btn:hover {
+            color: #000;
+        }
+
+        /* Sahifa sarlavhalari */
+        .page-header {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* Jadval dizayni */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #eee;
+            padding: 14px 16px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #fafafa;
+            font-weight: 600;
+            color: #555;
+        }
+
+        /* Xulq va Baho uchun rangli belgilar (Badge) */
+        .badge {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-block;
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .alo {
+            background-color: #e6f4ea;
+            color: #1e8e3e; /* Yashil */
+            border: 1px solid #ceead6;
+        }
+
+        .ortacha {
+            background-color: #fef7e0;
+            color: #b06000; /* Sariq/Apelsin */
+            border: 1px solid #feefc3;
+        }
+
+        .qoniqarli {
+            background-color: #fce8e6;
+            color: #d93025; /* Qizil */
+            border: 1px solid #fad2cf;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div id="main-menu" class="page active">
+        <h2 class="menu-title">Ota-onalar uchun bo'lim</h2>
+        <div class="menu-buttons">
+            <button class="menu-btn" onclick="openPage('kurs-1')">1-kurs</button>
+            <button class="menu-btn" onclick="openPage('kurs-2')">2-kurs</button>
+            <button class="menu-btn" onclick="openPage('umumiy-reyting')">Umumiy reyting</button>
+        </div>
+    </div>
+
+    <div id="kurs-1" class="page">
+        <button class="back-btn" onclick="openPage('main-menu')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Ortga qaytish
+        </button>
+        
+        <h3 class="page-header">1-kurs: Eng yaxshi o'qiydigan va eng yaxshi xulqga ega o'quvchilar</h3>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Ism va Familiya</th>
+                    <th>Xulqi / O'zlashtirishi</th>
+                    <th>Guruhi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Abdullayev Alisher</td>
+                    <td><span class="badge alo">A'lo</span></td>
+                    <td>6-24-guruh</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Karimova Malika</td>
+                    <td><span class="badge ortacha">O'rtacha</span></td>
+                    <td>5-24-guruh</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Rustamov Jasur</td>
+                    <td><span class="badge qoniqarli">Qoniqarli</span></td>
+                    <td>103-guruh</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="kurs-2" class="page">
+        <button class="back-btn" onclick="openPage('main-menu')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Ortga qaytish
+        </button>
+        
+        <h3 class="page-header">2-kurs: Eng yaxshi o'qiydigan va eng yaxshi xulqga ega o'quvchilar</h3>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Ism va Familiya</th>
+                    <th>Xulqi / O'zlashtirishi</th>
+                    <th>Guruhi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Qodirov Sanjar</td>
+                    <td><span class="badge alo">A'lo</span></td>
+                    <td>201-guruh</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Usmonova Laylo</td>
+                    <td><span class="badge alo">A'lo</span></td>
+                    <td>4-24-guruh</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="umumiy-reyting" class="page">
+        <button class="back-btn" onclick="openPage('main-menu')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Ortga qaytish
+        </button>
+        
+        <h3 class="page-header">Litsey bo'yicha umumiy reyting: Eng yaxshi o'quvchilar</h3>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Ism va Familiya</th>
+                    <th>Xulqi / O'zlashtirishi</th>
+                    <th>Guruhi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Toshmatov Otabek</td>
+                    <td><span class="badge alo">A'lo</span></td>
+                    <td>2-24-guruh</td>
+                </tr>
+
+                 <tr>
+                    <td>2</td>
+                    <td>Toshmatov osimhen</td>
+                    <td><span class="badge qoniqarli">Qoniqarli</span></td>
+                    <td>2-24-guruh</td>
+                </tr>
+            </tbody>
+            
+        </table>
+    </div>
+
+    
+
+
+
+
+
+
+    
+</div>
+
+
+
+
+<script>
+    function openPage(pageId) {
+        // Barcha sahifalarni yashirish
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        
+        // Tanlangan sahifani ko'rsatish
+        document.getElementById(pageId).classList.add('active');
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tuzilma | Farg‘ona akademik litseyi</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:#ffffff;
+      color:#0f172a;
+    }
+
+    .topbar{
+      background:#0b2a55;
+      color:#fff;
+      padding:14px 18px;
+      font-weight:900;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .topbar a{
+      color:#fff;
+      text-decoration:none;
+      border:1px solid rgba(255,255,255,.35);
+      padding:8px 12px;
+      font-weight:900;
+    }
+
+    .wrap{
+      max-width:1100px;
+      margin:22px auto;
+      padding:0 14px 30px;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:22px;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0 0 16px;
+      color:#475569;
+      font-weight:800;
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .section{
+      border:1px solid #d1d5db;
+      border-radius:0;
+      background:#fff;
+      padding:14px;
+      margin-bottom:12px;
+    }
+    .section h2{
+      margin:0 0 10px;
+      font-size:16px;
+      font-weight:900;
+    }
+
+    .items{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+
+    .item{
+      border:1px solid #d1d5db;
+      border-radius:0;
+      padding:12px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:12px;
+      align-items:center;
+      background:#fff;
+    }
+
+    @media (max-width: 900px){
+      .item{ grid-template-columns: 1fr; }
+    }
+
+    .iname{
+      font-weight:900;
+      font-size:14px;
+      margin:0 0 6px;
+    }
+    .idesc{
+      font-weight:800;
+      color:#475569;
+      font-size:12px;
+      margin:0;
+      line-height:1.45;
+    }
+
+    .right{
+      border:1px dashed #d1d5db;
+      padding:10px;
+      background:#fff;
+    }
+    .label{
+      font-size:12px;
+      color:#475569;
+      font-weight:900;
+      margin-bottom:8px;
+      text-transform:uppercase;
+      letter-spacing:.2px;
+    }
+    .person{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .avatar{
+      width:64px;
+      height:64px;
+      border-radius:0;
+      border:1px solid #d1d5db;
+      background:#f3f4f6;
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .pname{
+      font-weight:900;
+      font-size:14px;
+      margin:0;
+    }
+    .prole{
+      font-weight:800;
+      font-size:12px;
+      color:#475569;
+      margin:6px 0 0;
+      line-height:1.35;
+    }
+
+    .note{
+      margin-top:14px;
+      border:1px solid #d1d5db;
+      padding:12px;
+      font-size:13px;
+      font-weight:800;
+      color:#475569;
+      line-height:1.55;
+      background:#fff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div>Farg‘ona akademik litseyi — Tuzilma</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="home.html">Home</a>
+     
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h1>Litsey tuzilmasi</h1>
+    <p class="sub">
+      Har bir lavozim/bo‘lim uchun alohida “Mas’ul shaxs” ko‘rsatiladi. Siz rasm va ism-familiyani o‘zingiz almashtirasiz.
+    </p>
+
+    <!-- 1. Rahbariyat -->
+    <div class="section">
+      <h2>1. Rahbariyat</h2>
+      <div class="items">
+
+        <div class="item">
+          <div>
+            <p class="iname">Litsey direktori</p>
+            <p class="idesc">Litsey faoliyati umumiy boshqaruvi va strategik qarorlar.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/rahbar-1.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Direktor</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Direktor o‘rinbosari (o‘quv ishlari bo‘yicha)</p>
+            <p class="idesc">O‘quv jarayoni, reja va nazorat ishlari.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/rahbar-2.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Direktor o‘rinbosari</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Direktor o‘rinbosari (ma’naviy-ma’rifiy ishlar bo‘yicha)</p>
+            <p class="idesc">Ma’naviy-ma’rifiy tadbirlar, tarbiyaviy yo‘nalish.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/rahbar-3.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Direktor o‘rinbosari</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Tarbiyaviy ishlar bo‘yicha mas’ul</p>
+            <p class="idesc">Intizom, ichki tartib, o‘quvchi bilan ishlash.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/rahbar-4.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Mas’ul xodim</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 2. Bo‘limlar va xizmatlar -->
+    <div class="section">
+      <h2>2. Bo‘limlar va xizmatlar</h2>
+      <div class="items">
+
+        <div class="item">
+          <div>
+            <p class="iname">O‘quv bo‘limi</p>
+            <p class="idesc">Dars jadvali, fanlar, baholash va hisobotlar (ixtiyoriy).</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/bolim-1.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">O‘quv bo‘limi mudiri</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Ma’naviyat va ma’rifat bo‘limi</p>
+            <p class="idesc">Ma’naviy-ma’rifiy ishlar, tadbirlar va loyihalar.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/bolim-2.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Bo‘lim mas’uli</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Kadrlar bilan ishlash bo‘limi</p>
+            <p class="idesc">Kadrlar, buyruqlar, hujjatlar yuritish.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/bolim-3.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Kadrlar bo‘yicha inspektor</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Axborot-resurs markazi (kutubxona)</p>
+            <p class="idesc">Kutubxona fondi, o‘quv resurslari va xizmatlar.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/bolim-4.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">ARM mudiri</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 3. Metodik birlashmalar -->
+    <div class="section">
+      <h2>3. Metodik birlashmalar</h2>
+      <div class="items">
+
+        <div class="item">
+          <div>
+            <p class="iname">Aniq fanlar metodik birlashmasi</p>
+            <p class="idesc">Matematika, fizika va tegishli fanlar metodikasi.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/metodik-1.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Birlashma rahbari</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Filologiya metodik birlashmasi</p>
+            <p class="idesc">Ona tili va adabiyot, yozma nutq metodikasi.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/metodik-2.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Birlashma rahbari</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Ijtimoiy fanlar metodik birlashmasi</p>
+            <p class="idesc">Tarix, huquq, jamiyatshunoslik yo‘nalishlari.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/metodik-3.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Birlashma rahbari</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Chet tillari metodik birlashmasi</p>
+            <p class="idesc">Ingliz tili va boshqa chet tillari metodikasi.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/metodik-4.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Birlashma rahbari</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 4. Ta’lim yo‘nalishlari -->
+    <div class="section">
+      <h2>4. Ta’lim yo‘nalishlari</h2>
+      <div class="items">
+
+        <div class="item">
+          <div>
+            <p class="iname">Matematika – Fizika yo‘nalishi</p>
+            <p class="idesc">Yo‘nalish bo‘yicha o‘quv reja va tadbirlar koordinatsiyasi.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/yonalish-1.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Yo‘nalish koordinatori</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Kimyo – Biologiya yo‘nalishi</p>
+            <p class="idesc">Laboratoriya, amaliy mashg‘ulotlar va nazorat.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/yonalish-2.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Yo‘nalish koordinatori</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Chet tillari yo‘nalishi</p>
+            <p class="idesc">Til ko‘nikmalari, sertifikatlash va klub ishlari.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/yonalish-3.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Yo‘nalish koordinatori</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">IT / Informatika yo‘nalishi</p>
+            <p class="idesc">Kompyuter sinflari, IT loyihalar va musobaqalar.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/yonalish-4.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Yo‘nalish koordinatori</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 5. Ichki xizmatlar -->
+    <div class="section">
+      <h2>5. Ichki xizmatlar</h2>
+      <div class="items">
+
+        <div class="item">
+          <div>
+            <p class="iname">Axborot texnologiyalari xizmati</p>
+            <p class="idesc">Sayt, kompyuterlar, tarmoq va texnik qo‘llab-quvvatlash.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/xizmat-1.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">IT mas’ul</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Xo‘jalik bo‘limi</p>
+            <p class="idesc">Xo‘jalik ishlari, inventar va ta’minot.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/xizmat-2.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Xo‘jalik mudiri</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Tibbiyot punkti</p>
+            <p class="idesc">Birlamchi tibbiy xizmat va profilaktika.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/xizmat-3.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Hamshira / Shifokor</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Psixolog xizmati</p>
+            <p class="idesc">Psixologik maslahat va o‘quvchi bilan individual ishlash.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/xizmat-4.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Psixolog</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 6. Jamoatchilik kengashlari -->
+    <div class="section">
+      <h2>6. Jamoatchilik kengashlari</h2>
+      <div class="items">
+
+        <div class="item">
+          <div>
+            <p class="iname">Ota-onalar qo‘mitasi</p>
+            <p class="idesc">Ota-onalar bilan hamkorlik va tashkiliy masalalar.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/kengash-1.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Qo‘mita raisi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Yoshlar yetakchisi</p>
+            <p class="idesc">Yoshlar faoliyati, to‘garaklar va tashabbuslar.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/kengash-2.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Yoshlar yetakchisi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <p class="iname">Xotin-qizlar masalalari bo‘yicha mas’ul</p>
+            <p class="idesc">Xotin-qizlar bilan ishlash, ijtimoiy qo‘llab-quvvatlash.</p>
+          </div>
+          <div class="right">
+            <div class="label">Mas’ul shaxs</div>
+            <div class="person">
+              <div class="avatar"><img src="images/kengash-3.jpg" alt=""></div>
+              <div>
+                <p class="pname">Ism Familiya</p>
+                <p class="prole">Mas’ul xodim</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="note">
+      Qanday o‘zgartirasiz:
+      1) Har bir item ichidagi <b>img src="images/....jpg"</b> ni o‘zingizning rasm yo‘lingizga almashtirasiz.
+      2) <b>Ism Familiya</b> va <b>Lavozim</b> matnlarini o‘zgartirasiz.
+      Qolgan ko‘rinish bir xil qoladi.
+    </div>
+  </div>
+</body>
+</html>

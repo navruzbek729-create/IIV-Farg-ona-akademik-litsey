@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tizimga kirish - IIV Farg'ona Akademik Litseyi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 1. Harakatlanuvchi animatsion fon */
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(-45deg, #0b192c, #1a365d, #00509e, #003366);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #ffffff;
+            padding: 20px;
+            overflow: hidden; /* Ortiqcha scrollni yo'qotish */
+        }
+
+        /* Fon animatsiyasi kalit kadrlari */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 2. Glassmorphism (Shisha effekti) Asosiy quti */
+        .glass-card {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.05); /* Yengil oqish fon */
+            backdrop-filter: blur(15px); /* Orqa fonni xiralashtirish */
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Shisha chetlari */
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px); /* Qutini sal ko'tarish */
+        }
+
+        /* Gerblar qismi */
+        .logos-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            gap: 30px;
+        }
+
+        .logo-box {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.4s ease;
+        }
+
+        .logo-box:hover {
+            transform: scale(1.05); /* Rasm ustiga borganda sal kattalashadi */
+        }
+
+        /* Gerb o'rni (Shisha stilida) */
+        .logo-placeholder {
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .logo-box:hover .logo-placeholder {
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 30px rgba(0, 168, 255, 0.4); /* Yengil neon porlash */
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            /* Agar gerb rasmi orqasi yo'q (PNG) bo'lsa, chiroyli tushadi */
+        }
+
+        .logo-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: #f1f2f6;
+            text-transform: uppercase;
+            line-height: 1.5;
+            max-width: 280px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Yozuv yaxshi o'qilishi uchun soya */
+        }
+
+        /* Kirish tugmasi va Taymer */
+        .entry-section {
+            margin-top: 20px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Yaltiraydigan Neon tugma */
+        .entry-btn {
+            display: inline-block;
+            padding: 16px 45px;
+            background: linear-gradient(135deg, #00a8ff, #0054a6);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px; /* Yumaloq tugma */
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 10px 20px rgba(0, 84, 166, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .entry-btn:hover {
+            background: linear-gradient(135deg, #00bfff, #0066cc);
+            box-shadow: 0 15px 25px rgba(0, 168, 255, 0.5); /* Soya kattalashadi */
+            transform: translateY(-3px); /* Tugma yuqoriga ko'tariladi */
+        }
+
+        /* Taymer matni */
+        .timer-text {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .timer-text span {
+            font-weight: 700;
+            color: #00a8ff; /* Raqam ajralib turishi uchun och ko'k */
+            font-size: 18px;
+            margin: 0 5px;
+        }
+
+        /* Mobil qurilmalar uchun moslashuvchanlik */
+        @media (max-width: 768px) {
+            .glass-card {
+                padding: 30px 20px;
+            }
+
+            .logos-wrapper {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+
+            .logo-placeholder {
+                width: 140px;
+                height: 140px;
+            }
+
+            .logo-title {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        
+        <div class="logos-wrapper">
+            <div class="logo-box">
+                <div class="logo-placeholder">
+                    <img src="logo.png" alt="IIV Gerbi">
+                </div>
+                <h2 class="logo-title">O'zbekiston Respublikasi<br>Ichki Ishlar Vazirligi</h2>
+            </div>
+
+            <div class="logo-box">
+                <div class="logo-placeholder">
+                    <img src="logo.png" alt="Litsey Gerbi">
+                </div>
+                <h2 class="logo-title">IIV Farg'ona<br>Akademik Litseyi</h2>
+            </div>
+        </div>
+
+        <div class="entry-section">
+            <a href="home.html" class="entry-btn">Tizimga kirish</a>
+            <p class="timer-text">Avtomatik kirish: <span id="countdown">7</span> soniyadan so'ng...</p>
+        </div>
+
+    </div>
+
+    <script>
+        let timeLeft = 7;
+        const countdownElement = document.getElementById('countdown');
+
+        const timerInterval = setInterval(function() {
+            timeLeft--;
+            countdownElement.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                window.location.href = 'home.html';
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
